@@ -1,3 +1,4 @@
+import os
 import sqlite3
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -18,13 +19,15 @@ class UsuarioLogado(UserMixin):
         self.email = email
         self.plano = plano
 
+# Função auxiliar unificada para extrair o caminho do banco e conectar com segurança
+def obter_conexao_banco():
+    db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
+    db_path = db_uri.replace('sqlite:///', '')
+    return sqlite3.connect(db_path)
+
 @login_manager.user_loader
 def load_user(user_id):
-    # Extrai o caminho do banco da URI do SQLAlchemy, ou usa o padrão se não encontrar
-db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
-db_path = db_uri.replace('sqlite:///', '')
-
-conn = sqlite3.connect(db_path)
+    conn = obter_conexao_banco()
     cursor = conn.cursor()
     cursor.execute("SELECT id, email, plano FROM usuarios WHERE id = ?", (user_id,))
     u = cursor.fetchone()
@@ -41,11 +44,7 @@ def login():
         email = request.form['email'].strip()
         senha = request.form['senha']
         
-        # Extrai o caminho do banco da URI do SQLAlchemy, ou usa o padrão se não encontrar
-db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
-db_path = db_uri.replace('sqlite:///', '')
-
-conn = sqlite3.connect(db_path)
+        conn = obter_conexao_banco()
         cursor = conn.cursor()
         cursor.execute("SELECT id, email, senha, plano FROM usuarios WHERE email = ?", (email,))
         u = cursor.fetchone()
@@ -69,7 +68,7 @@ def register():
         senha_hash = generate_password_hash(senha)
         
         try:
-            conn = sqlite3.connect(app.config['DATABASE'])
+            conn = obter_conexao_banco()
             cursor = conn.cursor()
             cursor.execute("INSERT INTO usuarios (email, senha, plano) VALUES (?, ?, ?)", (email, senha_hash, plano))
             conn.commit()
@@ -95,7 +94,7 @@ def index():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    conn = sqlite3.connect(app.config['DATABASE'])
+    conn = obter_conexao_banco()
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     cursor.execute("SELECT canal, preco_venda, custo, custo_total, lucro, margem_pct FROM produtos WHERE usuario_id = ? ORDER BY criado_em DESC", (current_user.id,))
@@ -120,7 +119,7 @@ def calcular():
         taxa_comissao = float(d.get('taxa_comissao', 0))
         taxa_fixa = float(d.get('taxa_fixa', 0))
 
-        # 1. Deduções em cima do Preço de Venda
+        # Deduções em cima do Preço de Venda
         valor_imposto = pv * (imposto / 100.0)
         valor_comissao = pv * (taxa_comissao / 100.0)
         
@@ -141,7 +140,7 @@ def calcular():
         preco_ideal = (custo_base + frete + embalagem + trafego + taxa_fixa) / divisor_ideal if divisor_ideal > 0 else preco_minimo
 
         # Salvar Cenário Automaticamente no Histórico
-        conn = sqlite3.connect(app.config['DATABASE'])
+        conn = obter_conexao_banco()
         cursor = conn.cursor()
         cursor.execute("""
             INSERT INTO produtos (usuario_id, canal, preco_venda, custo, custo_total, lucro, margem_pct, roi, preco_minimo, preco_ideal)
@@ -168,7 +167,7 @@ def calcular():
 def balcao_anunciar():
     d = request.json
     try:
-        conn = sqlite3.connect(app.config['DATABASE'])
+        conn = obter_conexao_banco()
         cursor = conn.cursor()
         cursor.execute("""
             INSERT INTO anuncios (usuario_id, tipo, titulo, descricao, preco, quantidade, contato)
@@ -183,7 +182,7 @@ def balcao_anunciar():
 @app.route('/balcao/lista', methods=['GET'])
 @login_required
 def balcao_lista():
-    conn = sqlite3.connect(app.config['DATABASE'])
+    conn = obter_conexao_banco()
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
     cursor.execute("""
@@ -195,8 +194,7 @@ def balcao_lista():
     anuncios = [dict(row) for row in cursor.fetchall()]
     conn.close()
     return jsonify(anuncios)
+
 if __name__ == '__main__':
-    import os
-    # A nuvem vai injetar a porta correta na variável PORT, se não houver, usa a 5000
-    porta = int(os.environ.get("PORT", 5000))
+    porta = int(os.environ.get("PORT", 10000))
     app.run(host='0.0.0.0', port=porta)
