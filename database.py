@@ -3,29 +3,62 @@ import os
 from config import Config
 
 def inicializar_banco():
-    # Extrai o caminho puro do banco a partir da URI de configuração
     if hasattr(Config, 'SQLALCHEMY_DATABASE_URI'):
         db_path = Config.SQLALCHEMY_DATABASE_URI.replace('sqlite:///', '')
     else:
         db_path = getattr(Config, 'DATABASE', 'plimplan.db')
 
-    # Garante a criação da pasta e conecta de forma segura
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
-    # Criação das tabelas
+    # 1. Tabela de Usuários
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS usuarios (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nome TEXT NOT NULL,
             email TEXT UNIQUE NOT NULL,
-            senha TEXT NOT NULL
+            senha TEXT NOT NULL,
+            plano TEXT DEFAULT 'gratis'
+        )
+    ''')
+    
+    # 2. Tabela de Produtos (Calculadora)
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS produtos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            usuario_id INTEGER NOT NULL,
+            canal TEXT,
+            preco_venda REAL,
+            custo REAL,
+            custo_total REAL,
+            lucro REAL,
+            margem_pct REAL,
+            roi REAL,
+            preco_minimo REAL,
+            preco_ideal REAL,
+            criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
+        )
+    ''')
+
+    # 3. Tabela de Anúncios (Balcão)
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS anuncios (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            usuario_id INTEGER NOT NULL,
+            tipo TEXT,
+            titulo TEXT,
+            descricao TEXT,
+            preco REAL,
+            quantidade TEXT,
+            contato TEXT,
+            criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
         )
     ''')
     
     conn.commit()
     conn.close()
-    print("Banco de dados inicializado com sucesso!")
+    print("Todas as tabelas foram alinhadas e inicializadas com sucesso!")
 
 if __name__ == '__main__':
     inicializar_banco()
