@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlimPlan Pro - Meus Produtos</title>
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .btn { background: #333; color: #fff; border: 1px solid #555; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 13px; cursor: pointer; }
+        .btn-voltar { background: #4caf50; color: white; border: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #1e1e1e; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #333; }
+        th { background-color: #2d2d2d; color: #4caf50; font-size: 14px; }
+        td { font-size: 14px; }
+        .badge { background: #00bcd4; color: #000; padding: 2px 6px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 15px;">
+            <div>
+                <h2 style="margin: 0; color: #4caf50;">📊 Seus Produtos & Margens Salvas</h2>
+                <p style="margin: 5px 0 0 0; color: #aaa; font-size: 14px;">Plano Atual: <span class="badge" style="background:#a855f7; color:#fff;">{{ plano.upper() }}</span></p>
+            </div>
+            <a href="/" class="btn btn-voltar">➔ Voltar para a Central</a>
+        </div>
+
+        {% if produtos %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto / Canal</th>
+                        <th>Preço Venda</th>
+                        <th>Custo Base</th>
+                        <th>Custo Total</th>
+                        <th>Lucro Líquido</th>
+                        <th>Margem Real</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in produtos %}
+                        <tr>
+                            <td><strong style="color: #fff;">{{ p.canal.upper() }}</strong></td>
+                            <td style="color: #00bcd4; font-weight: bold;">R$ {{ "%.2f"|format(p.preco_venda) }}</td>
+                            <td>R$ {{ "%.2f"|format(p.custo) }}</td>
+                            <td>R$ {{ "%.2f"|format(p.custo_total) }}</td>
+                            <td style="color: #4caf50; font-weight: bold;">R$ {{ "%.2f"|format(p.lucro) }}</td>
+                            <td style="color: #4caf50; font-weight: bold;">{{ "%.1f"|format(p.margem_pct) }}%</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div style="background: #1e1e1e; padding: 30px; border-radius: 8px; text-align: center; border: 1px dashed #444; margin-top: 20px;">
+                <p style="color: #aaa; margin: 0; font-size: 15px;">Você ainda não possui nenhum cenário de preço salvo no seu histórico.</p>
+                <p style="color: #666; margin: 5px 0 0 0; font-size: 13px;">Use o simulador na página inicial para registrar seus primeiros cálculos.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

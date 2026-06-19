@@ -6,26 +6,39 @@
     <title>PlimPlan Pro - Cadastro</title>
     <style>
         body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .register-card { background: #1e1e1e; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 360px; border-top: 4px solid #a855f7; }
-        input, select, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; box-sizing: border-box; }
+        .register-card { background: #1e1e1e; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 100%; max-width: 360px; border-top: 4px solid #00bcd4; }
+        input, button, select { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
         input, select { background: #2d2d2d; color: #fff; border: 1px solid #444; }
-        button { background: #a855f7; color: white; border: none; font-weight: bold; cursor: pointer; margin-top: 20px; }
+        input:focus, select:focus { border-color: #00bcd4; outline: none; }
+        button { background: #00bcd4; color: black; border: none; font-weight: bold; cursor: pointer; font-size: 15px; margin-top: 20px; }
+        button:hover { opacity: 0.9; }
+        a { color: #4caf50; text-decoration: none; font-size: 13px; }
     </style>
 </head>
 <body>
     <div class="register-card">
-        <h2 style="margin: 0 0 10px 0; color: #a855f7; text-align: center;">Criar Operador</h2>
-        <p style="color: #aaa; font-size: 14px; text-align: center; margin: 0 0 20px 0;">Cadastre um novo acesso ao ecossistema</p>
+        <h2 style="margin: 0 0 10px 0; color: #00bcd4; text-align: center;">Criar Operador</h2>
+        <p style="color: #aaa; font-size: 13px; text-align: center; margin: 0 0 20px 0;">Cadastre seu acesso ao ecossistema</p>
+        
         <form action="/register" method="POST">
-            <input type="email" name="email" placeholder="E-mail do operador" required>
-            <input type="password" name="senha" placeholder="Defina a senha" required>
+            <label style="font-size: 13px; color: #bbb;">E-mail de Acesso</label>
+            <input type="email" name="email" required placeholder="exemplo@dominio.com">
+            
+            <label style="font-size: 13px; color: #bbb; display: block; margin-top: 15px;">Senha de Acesso</label>
+            <input type="password" name="senha" required placeholder="Crie uma senha forte">
+            
+            <label style="font-size: 13px; color: #bbb; display: block; margin-top: 15px;">Nível de Operação / Plano</label>
             <select name="plano">
                 <option value="gratis">Plano Básico (Grátis)</option>
-                <option value="pro" selected>Plano Pro Avançado</option>
+                <option value="pro">Plano Pro Avançado</option>
             </select>
-            <button type="submit">Concluir Registro</button>
+            
+            <button type="submit">Concluir Cadastro ➔</button>
         </form>
-        <p style="font-size: 13px; text-align: center; color: #888; margin-top: 20px;">Já possui acesso? <a href="/login" style="color: #a855f7; text-decoration: none;">Faça login</a></p>
+        
+        <p style="text-align: center; margin-top: 20px; font-size: 13px; color: #888;">
+            Já possui acesso? <a href="/login">Fazer Login</a>
+        </p>
     </div>
 </body>
 </html>

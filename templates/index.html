@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlimPlan Pro - Central Integrada</title>
+    <style>
+        body { background-color: #121212; color: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        input, select, button, textarea { background: #2d2d2d; color: #fff; border: 1px solid #444; padding: 10px; border-radius: 6px; box-sizing: border-box; font-family: inherit; }
+        input:focus, select:focus, textarea:focus { border-color: #4caf50; outline: none; }
+        button { cursor: pointer; font-weight: bold; transition: 0.2s; }
+        button:hover { opacity: 0.9; }
+        .aba-btn { background: #2d2d2d; color: #ccc; border: none; padding: 10px 18px; border-radius: 6px; font-size: 14px; white-space: nowrap; }
+        .aba-btn.ativa { background: #4caf50 !important; color: white !important; font-weight: bold; }
+        .conteudo-modulo { display: none; animation: fadeIn 0.2s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="background: #1e1e1e; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); margin-bottom: 20px;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                <div>
+                    <h2 style="color: #4caf50; margin: 0; font-size: 22px;">🌐 PlimPlan Pro: Central do Ecossistema</h2>
+                    <p style="color: #aaa; margin: 5px 0 0 0; font-size: 14px;">Operação, precificação e mercado interno unificados de forma racional.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="/dashboard" style="background: #333; color: #00bcd4; border: 1px solid #00bcd4; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: bold;">📊 Meus Produtos Salvos</a>
+                    <a href="/logout" style="color: #ff5252; text-decoration: none; font-size: 13px; padding-top: 8px; font-weight: bold;">Sair</a>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 25px; border-bottom: 2px solid #333; padding-bottom: 12px; overflow-x: auto;">
+                <button class="aba-btn ativa" onclick="abrirModulo(event, 'mod-calculadora')">📊 1. Precificação</button>
+                <button class="aba-btn" onclick="abrirModulo(event, 'mod-negociacao')">🤝 2. Balcão de Negócios</button>
+                <button class="aba-btn" onclick="abrirModulo(event, 'mod-treinamento')">🎓 3. Escola de Lucro</button>
+                <button class="aba-btn" onclick="abrirModulo(event, 'mod-logistica')">🚚 4. Rastreio e Frete</button>
+            </div>
+
+            <div id="mod-calculadora" class="conteudo-modulo" style="display: block;">
+                <div style="background: #282828; padding: 20px; border-radius: 8px; border-left: 4px solid #4caf50;">
+                    <h4 style="margin: 0 0 15px 0; color: #4caf50; font-size: 18px;">Simulador de Margem de Venda Avançado</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px;">
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Canal de Venda</label>
+                            <select id="canal" style="width:100%;">
+                                <option value="personalizado">Personalizado / Loja Física</option>
+                                <option value="ml">Mercado Livre</option>
+                                <option value="shopee">Shopee</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Preço de Venda Pretendido (R$)</label>
+                            <input type="number" id="preco_venda" value="150.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Custo Base do Produto (R$)</label>
+                            <input type="number" id="custo" value="100.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Margem Lucro Desejada (%)</label>
+                            <input type="number" id="margem_desejada" value="20" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Frete de Envio / Logística (R$)</label>
+                            <input type="number" id="frete" value="0.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Embalagem / Proteção (R$)</label>
+                            <input type="number" id="embalagem" value="0.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Tráfego Pago / Marketing (R$)</label>
+                            <input type="number" id="trafego" value="0.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Imposto Operacional (%)</label>
+                            <input type="number" id="imposto" value="0" step="0.1" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Taxa de Comissão Marketplace (%)</label>
+                            <input type="number" id="taxa_comissao" value="0" step="0.1" style="width:100%;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Taxa Fixa por Unidade Vendida (R$)</label>
+                            <input type="number" id="taxa_fixa" value="0.00" step="0.01" style="width:100%;">
+                        </div>
+                    </div>
+                    <button onclick="calcularPreco()" style="background: #4caf50; color: white; border: none; padding: 12px 20px; border-radius: 4px; width: 100%; font-size: 15px;">Calcular Cenário de Preço</button>
+                    
+                    <div id="resultado_calculo" style="margin-top: 20px; padding: 15px; background: #1e1e1e; border-radius: 6px; display: none;">
+                        <h5 style="margin: 0 0 12px 0; color: #4caf50; font-size: 16px;">Resultados Analíticos:</h5>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; font-size: 14px;">
+                            <div>Lucro Líquido: <span id="res_lucro" style="color: #4caf50; font-weight: bold;"></span></div>
+                            <div>Margem Real: <span id="res_margem" style="color: #4caf50; font-weight: bold;"></span></div>
+                            <div>ROI Operacional: <span id="res_roi" style="color: #4caf50; font-weight: bold;"></span></div>
+                            <div>Custo Total da Operação: <span id="res_custo_total" style="font-weight: bold;"></span></div>
+                            <div>Preço Mínimo (Breakeven): <span id="res_minimo" style="color: #ff9800; font-weight: bold;"></span></div>
+                            <div>Preço Ideal Sugerido: <span id="res_ideal" style="color: #00bcd4; font-weight: bold;"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mod-negociacao" class="conteudo-modulo" style="display: none;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+                    <div style="background: #282828; padding: 20px; border-radius: 8px; border-top: 3px solid #00bcd4;">
+                        <h4 style="margin: 0 0 15px 0; color: #00bcd4; font-size: 18px;">📢 Publicar Oferta ou Cotação</h4>
+                        <div style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Objetivo do Anúncio</label>
+                            <select id="anuncio_tipo" style="width:100%;">
+                                <option value="produto">Vitrine: Vender Produto Pronto</option>
+                                <option value="insumo">Cotação: Comprar Insumo / Matéria-Prima</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Título</label>
+                            <input type="text" id="anuncio_titulo" placeholder="Ex: Perfil de Alumínio, Madeira ou Chapa" style="width:100%;">
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Preço Comercial (R$)</label>
+                            <input type="number" id="anuncio_preco" value="0.00" step="0.01" style="width:100%;">
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Quantidade / Volume</label>
+                            <input type="text" id="anuncio_qtd" placeholder="Ex: 50 barras, 10 unidades" style="width:100%;">
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Contato Operacional</label>
+                            <input type="text" id="anuncio_contato" placeholder="Ex: WhatsApp ou Telefone" style="width:100%;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display:block; margin-bottom:5px; font-size:13px; color:#bbb;">Especificações Técnicas / Descrição</label>
+                            <textarea id="anuncio_desc" rows="3" style="width:100%; background:#2d2d2d; color:#fff; border:1px solid #444; border-radius:6px; padding:10px; resize: none;"></textarea>
+                        </div>
+                        <button onclick="publicarAnuncio()" style="background: #00bcd4; color: black; border: none; padding: 12px 20px; border-radius: 4px; width: 100%; font-weight: bold;">Publicar Oferta</button>
+                    </div>
+
+                    <div style="background: #282828; padding: 20px; border-radius: 8px; border-top: 3px solid #ff9800;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h4 style="margin: 0; color: #ff9800; font-size: 18px;">🛒 Mercado Interno Ativo</h4>
+                            <button onclick="carregarAnuncios()" style="background: #333; color: #fff; border: 1px solid #555; padding: 5px 10px; border-radius: 4px; font-size: 12px;">🔄 Atualizar</button>
+                        </div>
+                        <div id="mural_anuncios" style="display: flex; flex-direction: column; gap: 12px; max-height: 480px; overflow-y: auto;">
+                            <p style="color:#aaa; font-size:14px;">Sincronizando mural de negócios...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mod-treinamento" class="conteudo-modulo" style="display: none;">
+                <div style="background: #282828; padding: 20px; border-radius: 8px; border-left: 4px solid #a855f7;">
+                    <h4 style="margin: 0 0 10px 0; color: #a855f7; font-size: 18px;">🎓 Escola de Lucro & Gestão Técnico-Industrial</h4>
+                    <p style="color: #aaa; font-size: 14px; margin-bottom: 20px;">Aprimore as métricas financeiras e de produção estruturada.</p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                        <div style="background: #1e1e1e; padding: 15px; border-radius: 6px;">
+                            <h5 style="margin: 0 0 8px 0; color: #fff; font-size: 15px;">📊 Margem Alvo vs Markup Real</h5>
+                            <p style="font-size: 13px; color: #aaa; margin-bottom: 12px;">Aprenda a blindar suas margens comerciais de perfis e peças metálicas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="mod-logistica" class="conteudo-modulo" style="display: none;">
+                <div style="background: #282828; padding: 20px; border-radius: 8px; border-left: 4px solid #eab308;">
+                    <h4 style="margin: 0 0 10px 0; color: #eab308; font-size: 18px;">🚚 Logística de Insumos e Frete</h4>
+                    <p style="color: #aaa; font-size: 14px; margin-bottom: 20px;">Mapeamento rápido de deslocamento para embutir custos reais.</p>
+                    <div style="background: #1e1e1e; padding: 15px; border-radius: 6px; max-width: 320px;">
+                        <label style="display:block; margin-bottom:5px; font-size:12px; color:#bbb;">Distância da Entrega (Km)</label>
+                        <input type="number" id="log_distancia" value="50" style="width:100%; margin-bottom:10px;">
+                        <button onclick="alert('Cálculo integrado em desenvolvimento.')" style="background: #eab308; color: #000; border: none; padding: 8px 15px; border-radius: 4px; font-weight: bold; width: 100%;">Calcular Frete</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function abrirModulo(evt, moduloId) {
+            const modulos = ["mod-calculadora", "mod-negociacao", "mod-treinamento", "mod-logistica"];
+            modulos.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = "none";
+            });
+            var ababotoes = document.getElementsByClassName("aba-btn");
+            for (var i = 0; i < ababotoes.length; i++) {
+                ababotoes[i].classList.remove("ativa");
+            }
+            document.getElementById(moduloId).style.display = "block";
+            evt.currentTarget.classList.add("ativa");
+        }
+
+        function calcularPreco() {
+            const dadoscorpo = {
+                canal: document.getElementById('canal').value,
+                preco_venda: document.getElementById('preco_venda').value,
+                custo: document.getElementById('custo').value,
+                margem_desejada: document.getElementById('margem_desejada').value,
+                frete: document.getElementById('frete').value,
+                embalagem: document.getElementById('embalagem').value,
+                trafego: document.getElementById('trafego').value,
+                imposto: document.getElementById('imposto').value,
+                taxa_comissao: document.getElementById('taxa_comissao').value,
+                taxa_fixa: document.getElementById('taxa_fixa').value
+            };
+
+            fetch('/calcular', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadoscorpo)
+            })
+            .then(res => res.json())
+            .then(resultado => {
+                document.getElementById('res_lucro').innerText = 'R$ ' + resultado.lucro;
+                document.getElementById('res_margem').innerText = resultado.margem_pct + '%';
+                document.getElementById('res_roi').innerText = resultado.roi + '%';
+                document.getElementById('res_custo_total').innerText = 'R$ ' + resultado.custo_total;
+                document.getElementById('res_minimo').innerText = 'R$ ' + resultado.preco_minimo;
+                document.getElementById('res_ideal').innerText = 'R$ ' + resultado.preco_ideal;
+                document.getElementById('resultado_calculo').style.display = 'block';
+            }).catch(err => alert('Erro no cálculo.'));
+        }
+
+        function publicarAnuncio() {
+            const dadosAnuncio = {
+                tipo: document.getElementById('anuncio_tipo').value,
+                titulo: document.getElementById('anuncio_titulo').value,
+                preco: document.getElementById('anuncio_preco').value,
+                quantidade: document.getElementById('anuncio_qtd').value,
+                contato: document.getElementById('anuncio_contato').value,
+                descricao: document.getElementById('anuncio_desc').value
+            };
+
+            fetch('/balcao/anunciar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosAnuncio)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data && data.ok) {
+                    alert(data.mensagem);
+                    document.getElementById('anuncio_titulo').value = '';
+                    document.getElementById('anuncio_preco').value = '0.00';
+                    document.getElementById('anuncio_qtd').value = '';
+                    document.getElementById('anuncio_contato').value = '';
+                    document.getElementById('anuncio_desc').value = '';
+                    carregarAnuncios();
+                }
+            }).catch(err => console.error(err));
+        }
+
+        function carregarAnuncios() {
+            fetch('/balcao/lista')
+            .then(res => res.json())
+            .then(anuncios => {
+                const container = document.getElementById('mural_anuncios');
+                container.innerHTML = '';
+                if(anuncios.length === 0) {
+                    container.innerHTML = '<p style="color:#aaa; font-size:14px;">Nenhuma oferta ativa.</p>';
+                    return;
+                }
+                anuncios.forEach(a => {
+                    const corBadge = a.tipo === 'insumo' ? '#ff9800' : '#00bcd4';
+                    const textoBadge = a.tipo === 'insumo' ? 'COMPRA/COTAÇÃO' : 'VITRINE/VENDA';
+                    const card = document.createElement('div');
+                    card.style = "background: #1e1e1e; padding: 15px; border-radius: 6px; border-left: 4px solid " + corBadge + "; width: 100%; box-sizing: border-box;";
+                    card.innerHTML = `
+                        <span style="font-size: 10px; background: ${corBadge}; color: #000; padding: 2px 6px; border-radius: 3px; font-weight: bold;">${textoBadge}</span>
+                        <h5 style="margin: 8px 0 4px 0; font-size: 15px; color: #fff;">${a.titulo}</h5>
+                        <p style="margin: 0 0 8px 0; font-size: 13px; color: #aaa;">${a.descricao || ''}</p>
+                        <div style="font-size: 12px; color: #ddd; display: flex; gap: 15px;">
+                            <div>Preço: <strong style="color:${corBadge}">R$ ${a.preco.toFixed(2)}</strong></div>
+                            <div>Qtd: <strong>${a.quantidade || 'N/A'}</strong></div>
+                        </div>
+                        <div style="margin-top: 8px; font-size: 11px; color: #888; border-top: 1px solid #333; padding-top: 6px;">
+                            Contato: <span style="color:#fff">${a.contato}</span> | Por: ${a.anunciante}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }).catch(err => console.error(err));
+        }
+
+        document.addEventListener("DOMContentLoaded", function() { carregarAnuncios(); });
+    </script>
+</body>
+</html>
