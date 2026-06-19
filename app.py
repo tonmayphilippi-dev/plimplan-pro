@@ -20,7 +20,11 @@ class UsuarioLogado(UserMixin):
 
 @login_manager.user_loader
 def load_user(user_id):
-    conn = sqlite3.connect(app.config['DATABASE'])
+    # Extrai o caminho do banco da URI do SQLAlchemy, ou usa o padrão se não encontrar
+db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
+db_path = db_uri.replace('sqlite:///', '')
+
+conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     cursor.execute("SELECT id, email, plano FROM usuarios WHERE id = ?", (user_id,))
     u = cursor.fetchone()
@@ -37,7 +41,11 @@ def login():
         email = request.form['email'].strip()
         senha = request.form['senha']
         
-        conn = sqlite3.connect(app.config['DATABASE'])
+        # Extrai o caminho do banco da URI do SQLAlchemy, ou usa o padrão se não encontrar
+db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
+db_path = db_uri.replace('sqlite:///', '')
+
+conn = sqlite3.connect(db_path)
         cursor = conn.cursor()
         cursor.execute("SELECT id, email, senha, plano FROM usuarios WHERE email = ?", (email,))
         u = cursor.fetchone()
