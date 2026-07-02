@@ -23,40 +23,4 @@
                 <h2 style="margin: 0; color: #4caf50;">📊 Seus Produtos & Margens Salvas</h2>
                 <p style="margin: 5px 0 0 0; color: #aaa; font-size: 14px;">Plano Atual: <span class="badge" style="background:#a855f7; color:#fff;">{{ plano.upper() }}</span></p>
             </div>
-            <a href="/" class="btn btn-voltar">➔ Voltar para a Central</a>
-        </div>
-
-        {% if produtos %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Produto / Canal</th>
-                        <th>Preço Venda</th>
-                        <th>Custo Base</th>
-                        <th>Custo Total</th>
-                        <th>Lucro Líquido</th>
-                        <th>Margem Real</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for p in produtos %}
-                        <tr>
-                            <td><strong style="color: #fff;">{{ p.canal.upper() }}</strong></td>
-                            <td style="color: #00bcd4; font-weight: bold;">R$ {{ "%.2f"|format(p.preco_venda) }}</td>
-                            <td>R$ {{ "%.2f"|format(p.custo) }}</td>
-                            <td>R$ {{ "%.2f"|format(p.custo_total) }}</td>
-                            <td style="color: #4caf50; font-weight: bold;">R$ {{ "%.2f"|format(p.lucro) }}</td>
-                            <td style="color: #4caf50; font-weight: bold;">{{ "%.1f"|format(p.margem_pct) }}%</td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        {% else %}
-            <div style="background: #1e1e1e; padding: 30px; border-radius: 8px; text-align: center; border: 1px dashed #444; margin-top: 20px;">
-                <p style="color: #aaa; margin: 0; font-size: 15px;">Você ainda não possui nenhum cenário de preço salvo no seu histórico.</p>
-                <p style="color: #666; margin: 5px 0 0 0; font-size: 13px;">Use o simulador na página inicial para registrar seus primeiros cálculos.</p>
-            </div>
-        {% endif %}
-    </div>
-</body>
-</html>
+            <a href="/" class="btn
