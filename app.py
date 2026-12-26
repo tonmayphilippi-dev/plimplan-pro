@@ -1,13 +1,12 @@
 import os
-import sqlite3
 import uuid
 import requests
-from contextlib import contextmanager
 from flask import Flask, render_template, request, jsonify, redirect, url_for, flash
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
 from database import inicializar_banco
+from db import conectar, ErroIntegridade
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -33,21 +32,7 @@ class UsuarioLogado(UserMixin):
 # ==============================================================================
 # GERENCIADOR DE CONEXÃO BLINDADO (ZERO LOCKS)
 # ==============================================================================
-@contextmanager
-def obter_conexao_banco():
-    db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', 'sqlite:///plimplan.db')
-    db_path = db_uri.replace('sqlite:///', '')
-
-    conn = sqlite3.connect(db_path, timeout=30.0)
-    conn.row_factory = sqlite3.Row
-    try:
-        conn.execute("PRAGMA journal_mode=WAL;")
-        yield conn
-    except sqlite3.Error as e:
-        app.logger.error(f"Erro operacional no banco de dados: {e}")
-        raise e
-    finally:
-        conn.close()
+obter_conexao_banco = conectar  # SQLite local ou PostgreSQL (Neon) conforme DATABASE_URL
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -108,7 +93,7 @@ def register():
                 )
                 conn.commit()
             return redirect(url_for('login'))
-        except sqlite3.IntegrityError:
+        except ErroIntegridade:
             return "Operador já cadastrado com esse e-mail.", 400
 
     return render_template('register.html')
