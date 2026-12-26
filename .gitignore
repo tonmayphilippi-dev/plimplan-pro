@@ -1,0 +1,16 @@
+# Banco local: contém dados de usuários, nunca versionar
+*.db
+*.sqlite3
+
+# Segredos e ambiente
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ferramentas locais
+.superstack/

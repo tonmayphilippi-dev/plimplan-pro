@@ -7,9 +7,11 @@ from flask import Flask, render_template, request, jsonify, redirect, url_for, f
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
+from database import inicializar_banco
 
 app = Flask(__name__)
 app.config.from_object(Config)
+inicializar_banco()
 
 INFINITEPAY_LINKS_URL = "https://api.checkout.infinitepay.io/links"
 INFINITEPAY_CHECK_URL = "https://api.checkout.infinitepay.io/payment_check"

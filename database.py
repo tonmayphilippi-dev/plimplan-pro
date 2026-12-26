@@ -17,9 +17,15 @@ def inicializar_banco():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             email TEXT UNIQUE NOT NULL,
             senha TEXT NOT NULL,
-            plano TEXT DEFAULT 'gratis'
+            plano TEXT DEFAULT 'gratis',
+            pending_order_nsu TEXT
         )
     ''')
+
+    # Migração: bancos antigos não têm a coluna usada pelo checkout InfinitePay
+    colunas = [linha[1] for linha in cursor.execute("PRAGMA table_info(usuarios)")]
+    if 'pending_order_nsu' not in colunas:
+        cursor.execute("ALTER TABLE usuarios ADD COLUMN pending_order_nsu TEXT")
     
     # 2. Tabela de Produtos (Calculadora)
     cursor.execute('''
